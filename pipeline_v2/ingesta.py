@@ -69,7 +69,7 @@ def leer_csv_tolerante(
     df = df.copy()
     df["_id_clean"] = ids_num.to_numpy(dtype=np.int64)
 
-    # 2. Revisar foto_mes (tolerante)
+    # 2. Revisar foto_mes (tolerante: NUNCA descarta clientes presentes para no fabricar bajas falsas)
     if MES not in df.columns:
         avisos.append(f"FALTA_COLUMNA_FOTO_MES: se asume {mes} por nombre de archivo")
     else:
@@ -78,8 +78,10 @@ def leer_csv_tolerante(
         if distintos.any():
             n_dist = int(distintos.sum())
             if n_dist < len(df):
-                avisos.append(f"FOTO_MES_MIXTO: se descartaron {n_dist} filas con foto_mes distinto de {mes}")
-                df = df.loc[~distintos].copy()
+                avisos.append(
+                    f"FOTO_MES_MIXTO: {n_dist} filas con foto_mes distinto de {mes}; "
+                    "se conservan para no fabricar bajas falsas"
+                )
             else:
                 avisos.append(f"FOTO_MES_DISTINTO_TOTAL: todas las filas difieren de {mes}; se procesa igual")
 

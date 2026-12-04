@@ -135,6 +135,19 @@ class TestIngestaToleranteV2(unittest.TestCase):
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
+    def test_foto_mes_mixto_no_fabrica_baja_falsa(self):
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            f = tmp / "202001.csv"
+            # Cliente 2 tiene foto_mes mal cargado (201999), pero ESTÁ en el archivo -> no debe descartarse
+            pd.DataFrame({ID: [1, 2, 3], MES: [202001, 201999, 202001], "a": [10.0, 20.0, 30.0]}).to_csv(f, index=False)
+            mes, ids, X, avisos = leer_csv_tolerante(f, ["a"], meses_procesados=[201912])
+            self.assertEqual(mes, 202001)
+            self.assertEqual(ids.tolist(), [1, 2, 3])
+            self.assertIn("FOTO_MES_MIXTO", " | ".join(avisos))
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
     def test_rechaza_mes_repetido(self):
         tmp = Path(tempfile.mkdtemp())
         try:
@@ -163,6 +176,30 @@ class TestPoliticaYHistoriaV2(unittest.TestCase):
         self.assertLess(p_baja, 0.032)
         self.assertGreaterEqual(p_baja, 0.032 * 0.7 - 1e-6)
         self.assertGreater(k_baja, 2000)
+
+    def test_campeon_histeresis_con_estado_no_oscila(self):
+        cfg = {**DEFAULT_CONFIG, "selector_campeon": "histeresis", "min_meses_maduros_campeon": 2, "margen_histeresis_M": 2.0}
+        # El fijo ya era el campeón actual; ahora su ventaja baja de +2,1 M a +1,9 M (pero sigue ganando)
+        # NO debe volver al reentrenado ni oscilar alrededor del umbral.
+        est = {
+            "campeon_actual": "lgbm_fijo",
+            "banda_real": {
+                "lgbm_reentrenado": {"201908": 200e6, "201909": 250e6},
+                "lgbm_fijo": {"201908": 201.9e6, "201909": 251.9e6},
+            },
+        }
+        camp, _ = elegir_campeon(201911, cfg, est)
+        self.assertEqual(camp, "lgbm_fijo")
+
+        # Si el reentrenado pasa a ganar solo por +1,0 M (< margen 2,0 M), sigue manteniendo lgbm_fijo
+        est["banda_real"]["lgbm_reentrenado"] = {"201908": 202.9e6, "201909": 252.9e6}
+        camp2, _ = elegir_campeon(201911, cfg, est)
+        self.assertEqual(camp2, "lgbm_fijo")
+
+        # Solo vuelve a lgbm_reentrenado cuando supera a lgbm_fijo por >= 2,0 M
+        est["banda_real"]["lgbm_reentrenado"] = {"201908": 204.5e6, "201909": 254.5e6}
+        camp3, _ = elegir_campeon(201911, cfg, est)
+        self.assertEqual(camp3, "lgbm_reentrenado")
 
     def test_campeon_no_salta_con_un_solo_mes_maduro(self):
         cfg = {**DEFAULT_CONFIG, "selector_campeon": "histeresis", "min_meses_maduros_campeon": 2, "margen_histeresis_M": 2.0}

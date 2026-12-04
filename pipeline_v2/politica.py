@@ -68,9 +68,12 @@ def calcular_envios(
 
 
 def elegir_campeon(mes: int, cfg: dict, est: dict) -> tuple[str, str]:
-    """Elige qué estrategia firma la campaña de forma desacoplada y sin saltos por ruido."""
+    """Elige qué estrategia firma la campaña con histéresis real con estado (recuerda el campeón previo)."""
     modo = cfg.get("selector_campeon", "histeresis")
     principal = ESTR[0]
+    actual = est.get("campeon_actual") or principal
+    if actual not in ESTR:
+        actual = principal
 
     if modo == "siempre_reentrenado":
         return principal, "regla fija: principal reentrenado"
@@ -82,14 +85,17 @@ def elegir_campeon(mes: int, cfg: dict, est: dict) -> tuple[str, str]:
     min_meses = int(cfg.get("min_meses_maduros_campeon", 2))
 
     if len(maduros) < min_meses:
-        return principal, f"menos de {min_meses} meses maduros ({len(maduros)})"
+        return actual, f"menos de {min_meses} meses maduros ({len(maduros)}); se mantiene {actual}"
 
     prom = {e: float(np.mean([metrica[e][x] for x in maduros])) for e in ESTR}
     margen = float(cfg.get("margen_histeresis_M", 2.0)) * 1e6
     mejor = max(ESTR, key=lambda e: prom[e])
 
-    if mejor != principal and (prom[mejor] - prom[principal]) < margen:
-        dif_m = (prom[mejor] - prom[principal]) / 1e6
-        return principal, f"histéresis en {', '.join(maduros[::-1])} (dif +{dif_m:.2f} M < margen)"
+    # Histéresis simétrica con estado: solo cambia desde `actual` si `mejor` lo supera por >= margen
+    if mejor != actual:
+        ventaja = prom[mejor] - prom[actual]
+        if ventaja < margen:
+            return actual, f"histéresis mantiene {actual} en {', '.join(maduros[::-1])} (ventaja {mejor} +{ventaja/1e6:.2f} M < margen)"
+        return mejor, f"cambio a {mejor} en {', '.join(maduros[::-1])} (+{ventaja/1e6:.2f} M >= margen)"
 
-    return mejor, f"banda madura en {', '.join(maduros[::-1])}"
+    return actual, f"se mantiene {actual} en {', '.join(maduros[::-1])}"

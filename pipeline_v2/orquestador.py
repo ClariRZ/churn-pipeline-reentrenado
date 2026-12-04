@@ -428,6 +428,7 @@ def procesar_mes_v2(inst: InstanciaV2, ruta: Path | str, t_ref: float | None = N
             inst.guardar_modelos(re, "re")
 
         inst.est["envios"][str(mes)] = envios
+        inst.est["campeon_actual"] = camp
         total_seg = time.time() - t_ref
 
         fila = {

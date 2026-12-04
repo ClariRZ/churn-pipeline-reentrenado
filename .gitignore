@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+instancias/
+runs/
+output/
+input/
+*.parquet
+*.csv.gz
+*.npy
+*.npz
+*.duckdb
+*.log
+.DS_Store

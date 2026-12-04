@@ -1,0 +1,11 @@
+foto_mes,clientes,variables_anuladas,campeon,motivo_campeon,politica,pct_envio,envios,envios_alternativa,arboles,entrena_desde,entrena_hasta,filas_entrenamiento,avisos_entrada,respaldos,seg_entrada,seg_calidad,seg_transformar,seg_historia,seg_clase_y_evaluacion,seg_reentrenar,seg_predecir,seg_campana,seg_total,en_plazo
+202001,142929,0,lgbm_reentrenado,sin resultados conocidos,adaptativa,3.159,4515,4515,300,201901,201911,296078,,,2.6,0.3,1.5,1.7,0.1,99.5,2.0,0.3,110.1,si
+202002,146184,6,lgbm_reentrenado,sin resultados conocidos,adaptativa,3.159,4618,4618,300,201901,201912,325109,,,2.5,0.3,1.6,1.8,0.1,110.6,1.9,0.3,121.3,si
+202003,148313,0,lgbm_reentrenado,ganancia real en 202001,adaptativa,2.753,4083,4258,300,201902,202001,328836,,,2.7,0.3,1.8,1.9,0.2,121.4,1.9,0.3,132.5,si
+202004,148831,0,lgbm_reentrenado,"ganancia real en 202001, 202002",adaptativa,2.347,3492,3844,300,201903,202002,332633,,,3.4,0.3,1.5,1.9,0.2,107.7,1.8,0.3,119.5,si
+202005,150267,0,lgbm_reentrenado,"ganancia real en 202001, 202002, 202003",adaptativa,2.261,3397,3575,300,201904,202003,336336,,,2.7,0.4,1.5,1.8,0.2,103.9,1.9,0.3,115.0,si
+202006,152712,47,lgbm_reentrenado,"ganancia real en 202002, 202003, 202004",adaptativa,2.667,4073,4073,300,201905,202004,340656,,,2.6,0.3,1.2,1.8,0.2,104.6,2.1,0.3,116.0,si
+202007,154772,0,lgbm_reentrenado,"ganancia real en 202003, 202004, 202005",adaptativa,3.162,4894,4768,300,201906,202005,345302,,,2.8,0.4,1.7,2.0,0.3,141.1,3.4,0.8,154.7,si
+202008,156234,0,lgbm_reentrenado,"ganancia real en 202004, 202005, 202006",adaptativa,3.162,4940,4813,300,201907,202006,350019,,,4.9,0.6,2.5,2.8,0.2,118.1,2.5,0.4,135.8,si
+202009,157519,8,lgbm_reentrenado,"ganancia real en 202005, 202006, 202007",adaptativa,3.162,4980,4853,300,201908,202007,354987,,,3.6,0.4,2.5,2.7,0.3,109.2,2.2,0.4,124.1,si
+202010,158941,8,lgbm_reentrenado,"ganancia real en 202006, 202007, 202008",adaptativa,3.105,4935,4681,300,201909,202008,359744,,,3.1,0.5,2.0,2.4,0.3,134.0,2.8,0.5,148.1,si

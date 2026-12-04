@@ -1,0 +1,22 @@
+{
+  "semillas": 1,
+  "hilos": 0,
+  "arboles": 300,
+  "tasa_aprendizaje": 0.05,
+  "hojas": 63,
+  "min_por_hoja": 100,
+  "fraccion_variables": 0.5,
+  "lambda_l2": 50.0,
+  "max_bin": 63,
+  "fraccion_continua": 0.2,
+  "ventana_meses": 12,
+  "arboles_minimos": 60,
+  "limite_seg": 900,
+  "reserva_seg": 150,
+  "politica": "adaptativa",
+  "k_fijo": 3750,
+  "premio": 1100000.0,
+  "costo": 27500.0,
+  "fijo_desde": 201903,
+  "fijo_hasta": 201910
+}

@@ -1,0 +1,7 @@
+escenario,p0_pct,pub_total_M,pub_media_M,c4500_total_M,c4500_media_M,banda_media_M,auc_medio,seg_medio
+01_fijo_sin_detector,4.21,706.88,235.63,717.75,239.25,237.35,0.91,5.17
+02_fijo_con_detector,3.99,725.25,241.75,728.75,242.92,240.4,0.91,5.17
+03_reentrenado_base,3.99,738.46,246.15,754.05,251.35,248.06,0.92,84.5
+04_reentrenado_peso3,3.61,751.76,250.59,752.95,250.98,249.29,0.92,78.93
+05_reentrenado_puente,4.18,732.9,244.3,749.65,249.88,247.47,0.92,57.53
+06_reentrenado_baja1,3.99,747.04,249.01,754.05,251.35,248.06,0.92,91.27

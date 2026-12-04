@@ -66,6 +66,7 @@ def leer_csv_tolerante(
     if len(df) == 0:
         raise ErrorEntradaFatal("SIN_CLIENTES_VALIDOS")
 
+    df = df.copy()
     df["_id_clean"] = ids_num.to_numpy(dtype=np.int64)
 
     # 2. Revisar foto_mes (tolerante)
